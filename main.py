@@ -1,5 +1,4 @@
 from functools import wraps
-
 from flask import Flask, render_template, redirect, url_for, flash, request, abort
 from flask_bootstrap import Bootstrap
 from flask_ckeditor import CKEditor
@@ -14,13 +13,12 @@ from forms import CreatePostForm,RegisterForm,LoginForm,CommentForm
 
 app = Flask(__name__)
 app.config['SECRET_KEY'] = '8BYkEfBA6O6donzWlSihBXox7C0sKR6b'
-ckeditor = CKEditor(app)
-Bootstrap(app)
 
-##CONNECT TO DB
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///blog.db'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 db = SQLAlchemy(app)
+ckeditor = CKEditor(app)
+Bootstrap(app)
 
 
 login_manager=LoginManager()
@@ -114,7 +112,7 @@ def login():
         password = request.form.get('password')
         user=User.query.filter_by(email=email).first()
         if not user:
-            flash("This email does not exist. Please try again or register.", "danger")
+            flash("This email does not exist. Please try again or register for a new one.", "danger")
             return redirect(url_for("login"))
         else:
             if check_password_hash(user.password,password):
